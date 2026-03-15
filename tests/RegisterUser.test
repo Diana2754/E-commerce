@@ -1,0 +1,15 @@
+import { RegisterUser } from "../RegisterUser";
+
+test("should register user", async () => {
+  const repo = new InMemoryUserRepository();
+  const hasher = new FakeHasher();
+
+  const register = new RegisterUser(repo, hasher);
+
+  const user = await register.execute(
+    "test@mail.com",
+    "123456"
+  );
+
+  expect(user.email).toBe("test@mail.com");
+});
